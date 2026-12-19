@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://s34514579-dotcom.github.io/shivam-portfolio/sitemap.txt
-Sitemap: https://s34514579-dotcom.github.io/shivam-portfolio/sitemap.xml
+Sitemap: https://shivam-portfolio.s34514579.workers.dev/sitemap.txt
+Sitemap: https://shivam-portfolio.s34514579.workers.dev/sitemap.xml
