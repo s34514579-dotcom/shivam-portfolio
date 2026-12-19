@@ -130,6 +130,28 @@ header{background:#08070be8;border-bottom:1px solid #ffffff12}
 @media(max-width:850px){.hero{min-height:0;padding:12px}.lock-screen{min-height:760px;grid-template-columns:1fr;padding:105px 28px 70px}.lock-portrait{grid-column:1;grid-row:1;width:min(80%,390px);height:400px;min-height:0;align-self:end}.lock-copy{grid-column:1;grid-row:1;align-self:end;padding:0 0 35px;text-align:center;margin:auto}.lock-copy .lead{margin-left:auto;margin-right:auto}.lock-copy .actions{justify-content:center}.lock-time{top:58px}.dash-grid{grid-template-columns:1fr 1fr}.identity-card{grid-row:auto}.focus-card{grid-column:span 2}}
 @media(max-width:560px){.lock-screen{min-height:760px;border-radius:23px;padding:95px 20px 65px}.lock-status{left:18px;right:18px;top:18px;font-size:7px}.lock-portrait{width:100%;height:390px;opacity:.85}.lock-copy{padding-bottom:34px}.lock-copy h1{font-size:57px}.lock-copy .lead{font-size:14px}.lock-time{top:56px}.dash-grid{grid-template-columns:1fr}.focus-card{grid-column:auto}.dashboard-top{align-items:flex-start;flex-direction:column}.dash-card{padding:20px}}
 
+
+/* Futuristic 3D interactive layer */
+:root{--violet:#a855f7;--violet2:#d8b4fe;--electric:#7c3aed}
+body{perspective:1200px}
+.hero-lockup{transform-style:preserve-3d}
+.hero-lockup .portrait-wrap{transform:translateZ(35px);animation:portraitFloat 7s ease-in-out infinite}
+.hero-lockup .lock-copy{transform:translateZ(24px)}
+@keyframes portraitFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:1deg}}
+.hero:after{content:"";position:absolute;inset:8% 2%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 30%,#a855f71c,transparent 32%),radial-gradient(ellipse at 85% 75%,#6d28d91c,transparent 28%);filter:blur(20px);animation:ambientShift 12s ease-in-out infinite alternate}
+@keyframes ambientShift{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1%,2%,0) scale(1.08)}}
+.dash-card,.panel,.service,.project,.contact-card{transform-style:preserve-3d;will-change:transform;transition:transform .22s ease,border-color .3s,box-shadow .3s}
+.dash-card:hover,.panel:hover,.service:hover,.project:hover,.contact-card:hover{border-color:#b77aff88;box-shadow:0 24px 70px #7c3aed25,0 0 0 1px #a855f722}
+.dash-card>* ,.service>* ,.project-body>*{transform:translateZ(8px)}
+.project-visual{background:radial-gradient(circle at 75% 20%,#a855f74a,transparent 42%),linear-gradient(135deg,#24133c,#0b1220)}
+.project-number{text-shadow:0 0 30px #a855f766}
+.btn,.nav-cta{position:relative;overflow:hidden}
+.btn:after,.nav-cta:after{content:"";position:absolute;inset:-80% auto -80% -35%;width:25%;background:#ffffff35;transform:rotate(25deg);transition:left .55s}
+.btn:hover:after,.nav-cta:hover:after{left:125%}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#7c3aed,#d8b4fe);box-shadow:0 0 15px #a855f7;pointer-events:none}
+.floating-orb{position:fixed;width:190px;height:190px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,#9333ea1c,transparent 68%);filter:blur(8px);transform:translate(-50%,-50%);transition:transform .18s ease-out}
+@media(max-width:700px){.floating-orb{display:none}.hero-lockup .portrait-wrap{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-lockup .portrait-wrap,.hero:after{animation:none!important}.dash-card,.panel,.service,.project,.contact-card{transition:none!important}.floating-orb{display:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -240,4 +262,25 @@ sections.forEach(s=>activeObserver.observe(s));
  tick();setInterval(tick,30000);
 })();
 </script>
-</body></html>
+<script>
+/* Advanced motion: scroll progress, subtle pointer parallax and 3D card tilt */
+(function(){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const progress=document.createElement('div');progress.className='scroll-progress';document.body.appendChild(progress);
+ const orb=document.createElement('div');orb.className='floating-orb';document.body.appendChild(orb);
+ let queued=false;
+ function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?(scrollY/max)*100:0)+'%';queued=false;}
+ addEventListener('scroll',()=>{if(!queued){requestAnimationFrame(updateScroll);queued=true;}},{passive:true});updateScroll();
+ if(!reduce && matchMedia('(pointer:fine)').matches){
+  addEventListener('pointermove',e=>{
+   orb.style.left=e.clientX+'px';orb.style.top=e.clientY+'px';
+   document.querySelectorAll('.dash-card,.service,.project,.contact-card').forEach(card=>{
+    const r=card.getBoundingClientRect();if(e.clientX<r.left-30||e.clientX>r.right+30||e.clientY<r.top-30||e.clientY>r.bottom+30)return;
+    const x=(e.clientX-(r.left+r.width/2))/(r.width/2),y=(e.clientY-(r.top+r.height/2))/(r.height/2);
+    card.style.transform='perspective(900px) rotateY('+(x*3)+'deg) rotateX('+(-y*3)+'deg) translateY(-3px)';
+   });
+  },{passive:true});
+  document.querySelectorAll('.dash-card,.service,.project,.contact-card').forEach(card=>card.addEventListener('pointerleave',()=>{card.style.transform='';}));
+ }
+})();
+<\/script></body></html>
