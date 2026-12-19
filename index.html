@@ -287,29 +287,49 @@ sections.forEach(s=>activeObserver.observe(s));
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>
 <script>
 (async function(){
-const URL="https://krepuuwffockdfivnkqj.supabase.co",KEY="sb_publishable_rjT2qZcUYTAD5FRO0O3gvg_JyeTqyRl";
-try{
- const client=window.supabase.createClient(URL,KEY);
- const {data,error}=await client.from("portfolio_content").select("content").eq("id",1).eq("published",true).single();
- if(error||!data||!data.content)return;
- const c=data.content, p=c.profile||{}, a=c.about||{};
- const set=(sel,val)=>{const el=document.querySelector(sel);if(el&&val!==undefined&&val!==null)el.textContent=val};
- set(".brand",p.name||"Shivam Kumar");
- const h1=document.querySelector(".hero h1");if(h1&&p.name){const parts=p.name.trim().split(/\s+/);h1.innerHTML="";h1.append(document.createTextNode(parts.slice(0,-1).join(" ")+" "));const span=document.createElement("span");span.textContent=parts.at(-1)||"";h1.append(span)}
- set(".hero .role", (p.role||"Content Head")+" · "+(p.organisation||"Target 20 Judiciary"));
- set(".hero .lead",p.tagline);
- set(".identity-row h3",p.name);set(".identity-row p",(p.role||"")+" · "+(p.organisation||""));
- const metas=[...document.querySelectorAll(".identity-card .dash-meta strong")];if(metas[0])metas[0].textContent=p.location||"";if(metas[1])metas[1].textContent=p.education||"";
- set(".about-copy",a.description);
- const aboutTitle=document.querySelector("#about h2");if(aboutTitle&&a.title){aboutTitle.textContent=a.title}
- const expertise=document.querySelector("#expertise .cards");if(expertise&&Array.isArray(c.expertise)){expertise.innerHTML="";c.expertise.forEach((item,i)=>{const el=document.createElement("article");el.className="service reveal visible";const n=document.createElement("span");n.className="number";n.textContent=String(i+1).padStart(2,"0")+" — EXPERTISE";const h=document.createElement("h3");h.textContent=item.title||"Expertise";const d=document.createElement("p");d.textContent=item.description||"";el.append(n,h,d);expertise.append(el)})}
- const skillList=document.querySelector("#skills .skill-list");if(skillList&&Array.isArray(c.skills)){skillList.innerHTML="";c.skills.forEach((s,i)=>{const el=document.createElement("span");el.className="chip";const em=document.createElement("em");em.textContent=String(i+1).padStart(2,"0");el.append(em,document.createTextNode(s));skillList.append(el)})}
- const timeline=document.querySelector("#skills .timeline");const journey=document.querySelector("#skills .panel:last-child");if(journey&&Array.isArray(c.experience)){journey.querySelectorAll(".timeline").forEach(x=>x.remove());c.experience.forEach(item=>{const el=document.createElement("div");el.className="timeline";const h=document.createElement("h3");h.textContent=item.title||"";const m=document.createElement("div");m.className="meta";m.textContent=[item.role,item.period].filter(Boolean).join(" · ");const d=document.createElement("p");d.textContent=item.description||"";el.append(h,m,d);journey.append(el)})}
- const projects=document.querySelector("#work .project-grid");if(projects&&Array.isArray(c.projects)){projects.innerHTML="";c.projects.forEach((item,i)=>{const el=document.createElement("article");el.className="project reveal visible";const visual=document.createElement("div");visual.className="project-visual";const num=document.createElement("span");num.className="project-number";num.textContent=String(i+1).padStart(2,"0");const cat=document.createElement("span");cat.className="project-kicker";cat.textContent=item.category||"Project";visual.append(num,cat);const body=document.createElement("div");body.className="project-body";const h=document.createElement("h3");h.textContent=item.title||"Project";const d=document.createElement("p");d.textContent=item.description||"";const tags=document.createElement("div");tags.className="tags";(item.tags||[]).forEach(t=>{const s=document.createElement("span");s.textContent=t;tags.append(s)});body.append(h,d,tags);if(item.url){const link=document.createElement("a");link.className="project-label";link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="View project";body.append(link)}el.append(visual,body);projects.append(el)})}
- const contact=document.querySelector("#contact .contact-card");if(contact){const links=contact.querySelectorAll(".contact-link");if(links[0]){links[0].href="mailto:"+(p.email||"");links[0].innerHTML="<b>Email</b>";links[0].append(document.createTextNode(p.email||""))}if(links[1]){links[1].href="tel:"+(p.phone||"").replace(/[^+0-9]/g,"");links[1].innerHTML="<b>Phone</b>";links[1].append(document.createTextNode(p.phone||""))}if(links[2]){links[2].innerHTML="<b>Location</b>";links[2].append(document.createTextNode(p.location||""))}}
- const img=document.querySelector(".portrait-frame img");if(img&&p.photo)img.src=p.photo;
- const custom=document.querySelector("#contact");if(custom&&Array.isArray(c.customSections)){c.customSections.forEach(s=>{const sec=document.createElement("section");sec.className="section";const wrap=document.createElement("div");wrap.className="wrap";const h=document.createElement("h2");h.textContent=s.title||"More";const d=document.createElement("p");d.textContent=s.description||"";wrap.append(h,d);sec.append(wrap);custom.before(sec)})}
-}catch(e){console.warn("Portfolio CMS content could not be loaded.",e)}
+ const URL="https://krepuuwffockdfivnkqj.supabase.co";
+ const KEY="sb_publishable_rjT2qZcUYTAD5FRO0O3gvg_JyeTqyRl";
+ const $=(s,r=document)=>r.querySelector(s);
+ const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+ try{
+  const db=window.supabase.createClient(URL,KEY);
+  const {data,error}=await db.from("portfolio_content").select("content").eq("id",1).eq("published",true).single();
+  if(error||!data?.content){console.warn("Portfolio CMS data unavailable",error);return}
+  const c=data.content,p=c.profile||{},a=c.about||{},social=c.social||{};
+  const set=(el,txt)=>{if(el&&txt!==undefined&&txt!==null)el.textContent=txt};
+  // Hero and identity
+  const hero=$(".lock-copy");
+  if(hero){
+   const h=$("h1",hero);if(h&&p.name){h.replaceChildren();const parts=p.name.trim().split(/\s+/);h.append(document.createTextNode(parts.slice(0,-1).join(" ")+(parts.length>1?" ":"")));h.append(make("span","",parts.at(-1)+(p.name.endsWith(".")?"":".")))}
+   set($(".role",hero),[p.role,p.organisation].filter(Boolean).join(" · "));
+   set($(".lead",hero),p.tagline);
+  }
+  const identity=$(".identity-row");if(identity){set($("h3",identity),p.name);set($("p",identity),[p.role,p.organisation].filter(Boolean).join(" · "));set($(".mini-avatar",identity),(p.name||"SK").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase())}
+  const meta=[...document.querySelectorAll(".identity-card .dash-meta strong")];set(meta[0],p.location);set(meta[1],p.education);
+  const portrait=$(".portrait-image");if(p.photo&&portrait)portrait.src=p.photo;
+  // Dashboard focus and work areas
+  const focus=$(".focus-card");if(focus){set($("h3",focus),p.tagline);const fp=$("p",focus);set(fp,a.description);const tags=$(".focus-tags",focus);if(tags){tags.replaceChildren();(c.expertise||[]).slice(0,4).forEach(x=>tags.append(make("span","",x.title||""))) }}
+  const workCard=[...document.querySelectorAll(".dash-card")].find(x=>$(".work-row",x));
+  if(workCard){workCard.querySelectorAll(".work-row").forEach(x=>x.remove());(c.expertise||[]).slice(0,5).forEach((x,i)=>{const row=make("div","work-row"),num=make("span","work-icon",String(i+1).padStart(2,"0")),body=make("div"),strong=make("strong","",x.title||"Expertise"),small=make("small","",x.description||"");body.append(strong,small);row.append(num,body,make("span","work-arrow","↗"));workCard.append(row)})}
+  // About and profile facts
+  const about=$("#about");if(about){set($(".about-copy",about),a.description);const h=$("article h2",about);if(h&&a.title)h.textContent=a.title;const facts=$(".facts",about);if(facts){facts.replaceChildren();[[ "Education",p.education],["Current role",p.role],["Organisation",p.organisation],["Location",p.location],["Email",p.email]].filter(x=>x[1]).forEach(([k,v])=>{const f=make("div","fact");f.append(make("small","",k),make("strong","",v));facts.append(f)})}}
+  // Expertise
+  const exp=$("#expertise .cards");if(exp&&Array.isArray(c.expertise)){exp.replaceChildren();c.expertise.forEach((x,i)=>{const card=make("article","service reveal visible");card.append(make("span","number",String(i+1).padStart(2,"0")+" — EXPERTISE"),make("h3","",x.title||"Expertise"),make("p","",x.description||""));exp.append(card)})}
+  // Skills
+  const skills=$("#skills .skill-list");if(skills&&Array.isArray(c.skills)){skills.replaceChildren();c.skills.forEach((x,i)=>{const chip=make("span","chip"),n=make("em","",String(i+1).padStart(2,"0"));chip.append(n,document.createTextNode(x));skills.append(chip)})}
+  // Experience and education
+  const journey=$("#skills .split > article:nth-child(2)");if(journey&&Array.isArray(c.experience)){journey.querySelectorAll(".timeline").forEach(x=>x.remove());c.experience.forEach(x=>{const t=make("div","timeline");t.append(make("h3","",x.title||""),make("div","meta",[x.role,x.period].filter(Boolean).join(" · ")),make("p","",x.description||""));journey.append(t)})}
+  // Projects
+  const projects=$("#work .project-grid");if(projects&&Array.isArray(c.projects)){projects.replaceChildren();c.projects.forEach((x,i)=>{const card=make("article","project reveal visible"),visual=make("div","project-visual"),body=make("div","project-body");visual.append(make("span","project-number",String(i+1).padStart(2,"0")),make("span","project-kicker",x.category||"Project"));body.append(make("h3","",x.title||"Project"),make("p","",x.description||""));const tags=make("div","tags");(x.tags||[]).forEach(t=>tags.append(make("span","",t)));body.append(tags);if(x.url){const l=make("a","project-label","View project ↗");l.href=x.url;l.target="_blank";l.rel="noopener noreferrer";body.append(l)}card.append(visual,body);projects.append(card)})}
+  // Contact details and social profiles
+  const contact=$("#contact .contact-card");if(contact){const links=contact.querySelectorAll(".contact-link");if(links[0]){links[0].href="mailto:"+(p.email||"");links[0].replaceChildren(make("b","","Email"),document.createTextNode(p.email||""))}if(links[1]){links[1].href="tel:"+(p.phone||"").replace(/[^+0-9]/g,"");links[1].replaceChildren(make("b","","Phone"),document.createTextNode(p.phone||""))}if(links[2])links[2].replaceChildren(make("b","","Location"),document.createTextNode(p.location||""));
+   let socials=$("#portfolio-social",contact);if(!socials){socials=make("div","actions");socials.id="portfolio-social";contact.append(socials)}socials.replaceChildren();Object.entries({LinkedIn:social.linkedin,GitHub:social.github,Instagram:social.instagram,YouTube:social.youtube}).forEach(([name,url])=>{if(url){const l=make("a","btn secondary",name+" ↗");l.href=url;l.target="_blank";l.rel="noopener noreferrer";socials.append(l)}})}
+  // Custom sections managed from admin
+  document.querySelectorAll("[data-cms-custom-section]").forEach(x=>x.remove());
+  const contactSection=$("#contact");if(contactSection&&Array.isArray(c.customSections)){c.customSections.forEach((x,i)=>{const sec=make("section","section");sec.dataset.cmsCustomSection="true";const wrap=make("div","wrap"),head=make("div","eyebrow","EXTRA / "+String(i+1).padStart(2,"0"));wrap.append(head,make("h2","",x.title||"More"),make("p","about-copy",x.description||""));sec.append(wrap);contactSection.before(sec)})}
+  // Make all inserted sections visible to existing reveal styling
+  document.querySelectorAll("#expertise .service,#work .project").forEach(x=>x.classList.add("visible"));
+ }catch(e){console.warn("Portfolio CMS content could not be applied.",e)}
 })();
 </script>
 </body></html>
