@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://s34514579-dotcom.github.io/shivam-portfolio/sitemap.xml
