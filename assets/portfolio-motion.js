@@ -14,7 +14,7 @@
   }
 
   // Scroll reveals are additive to the site's existing reveal classes.
-  const revealSelector = '.dash-card, #about .panel, #expertise .service, #skills .panel, #work .project, #contact .contact-card, .section-head';
+  const revealSelector = '.dash-card, #about .panel, #expertise .service, #skills .panel, #work .project, .section-head';
   const revealTargets = new WeakSet();
   const observeReveal = (root) => {
     if (reduceMotion) return;
@@ -57,7 +57,7 @@
   if (reduceMotion || !finePointer) return;
 
   // One active card at a time; work is throttled to one paint per frame.
-  const tiltSelector = '.dash-card, .service, .project, .contact-card';
+  const tiltSelector = '.dash-card, .service, .project';
   let activeCard = null;
   let frame = 0;
   let pointerX = 0;
@@ -116,7 +116,7 @@
 
 
   // Add meaningful two-sided cards to every content tile, including CMS-created tiles.
-  const flipSelector = '.dash-card, #about .panel, #skills .panel, .service, .project, .contact-card';
+  const flipSelector = '.dash-card, #about .panel, #skills .panel, .service, .project';
   const flipTargets = new WeakSet();
   const enhanceFlipTiles = (root) => {
     const tiles = [];
