@@ -345,3 +345,56 @@ html { scroll-behavior: smooth; }
  .skill-dashboard-foot { margin-top:8px;font-size:6px; }
 }
 @media(prefers-reduced-motion:reduce) { .skill-status i,.skill-pulse { animation:none !important; } }
+
+
+/* Fit the complete Skills dashboard inside the flip face */
+.flip-tile:has(.skill-flip-grid) .flip-tile-back {
+  box-sizing: border-box;
+  padding: 16px 20px 30px;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.flip-tile:has(.skill-flip-grid) .flip-tile-back::after {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  margin: 0;
+}
+.flip-tile:has(.skill-flip-grid) .flip-kicker { margin-bottom: 7px; }
+.flip-tile:has(.skill-flip-grid) .flip-tile-back h3 {
+  font-size: clamp(18px,2vw,23px);
+  line-height: 1.08;
+  margin: 0 0 6px;
+}
+.flip-tile:has(.skill-flip-grid) .flip-tile-back p {
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 0;
+}
+.flip-tile:has(.skill-flip-grid) .skill-dashboard-top {
+  margin: 9px 0 7px;
+}
+.flip-tile:has(.skill-flip-grid) .skill-flip-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px;
+}
+.flip-tile:has(.skill-flip-grid) .skill-flip-item {
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 5px 8px;
+}
+.flip-tile:has(.skill-flip-grid) .skill-flip-symbol {
+  width: 25px;
+  height: 25px;
+  flex-basis: 25px;
+}
+.flip-tile:has(.skill-flip-grid) .skill-dashboard-foot {
+  margin-top: 7px;
+  font-size: 6px;
+}
+@media(max-width:650px) {
+  .flip-tile:has(.skill-flip-grid) .flip-tile-back { padding: 13px 13px 28px; }
+  .flip-tile:has(.skill-flip-grid) .flip-tile-back p { font-size: 9px; }
+  .flip-tile:has(.skill-flip-grid) .skill-flip-item { min-height: 38px; padding: 4px 6px; }
+  .flip-tile:has(.skill-flip-grid) .skill-flip-name { font-size: 8px; }
+}
