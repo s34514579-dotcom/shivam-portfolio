@@ -316,3 +316,32 @@ html { scroll-behavior: smooth; }
 @media(prefers-reduced-motion:reduce) {
   .skill-flip-item,.skill-flip-symbol { animation: none !important; }
 }
+
+/* Premium Skills dashboard on the flip side */
+.flip-tile:has(.skill-flip-grid) .flip-tile-back { justify-content:flex-start; padding:clamp(18px,2.3vw,27px); }
+.skill-dashboard-top { display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 9px; }
+.skill-status,.skill-count { display:inline-flex;align-items:center;gap:7px;color:#cfc2df;font-size:8px;font-weight:800;letter-spacing:.13em; }
+.skill-status i { width:6px;height:6px;border-radius:50%;background:#c084fc;box-shadow:0 0 10px #c084fc;animation:skill-status-pulse 1.8s ease-in-out infinite; }
+.skill-count { color:#b78be5; }
+.skill-flip-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:0; }
+.skill-flip-item { min-height:49px;flex-direction:row;justify-content:flex-start;gap:9px;padding:7px 9px;border-radius:10px;background:linear-gradient(110deg,#ffffff0b,#a855f710);border-color:#b77aff27; }
+.skill-flip-symbol { flex:0 0 29px;width:29px;height:29px; }
+.skill-flip-detail { display:flex;flex-direction:column;gap:3px;min-width:0; }
+.skill-flip-name { font-size:10px;text-align:left; }
+.skill-flip-group { color:#a99bb8;font-size:7px;font-weight:800;letter-spacing:.14em; }
+.skill-dashboard-foot { display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#9f91ae;font-size:7px;font-weight:800;letter-spacing:.13em; }
+.skill-pulse { color:#d8b4fe;font-size:13px;animation:skill-star-pulse 2.2s ease-in-out infinite; }
+@keyframes skill-status-pulse { 0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)} }
+@keyframes skill-star-pulse { 0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)} }
+@media(max-width:650px) {
+ .flip-tile:has(.skill-flip-grid) .flip-tile-back { padding:16px; }
+ .flip-tile:has(.skill-flip-grid) .flip-tile-back h3 { margin-bottom:7px; }
+ .flip-tile:has(.skill-flip-grid) .flip-tile-back p { font-size:10px;line-height:1.45; }
+ .skill-dashboard-top { margin:9px 0 7px; }
+ .skill-flip-grid { gap:6px; }
+ .skill-flip-item { min-height:43px;padding:6px;gap:6px; }
+ .skill-flip-symbol { width:25px;height:25px;flex-basis:25px;font-size:9px; }
+ .skill-flip-name { font-size:9px; }
+ .skill-dashboard-foot { margin-top:8px;font-size:6px; }
+}
+@media(prefers-reduced-motion:reduce) { .skill-status i,.skill-pulse { animation:none !important; } }
