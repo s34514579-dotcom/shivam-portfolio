@@ -145,27 +145,59 @@
       const backText = document.createElement('p');
       const skillList = tile.querySelector('.skill-list');
       if (skillList) {
-        kicker.textContent = 'TOOLS & INTERESTS';
-        backTitle.textContent = 'What I work with';
-        backText.textContent = 'A growing toolkit across web technologies, digital workflows and problem-solving.';
+        kicker.textContent = 'SKILLS / LEARNING MAP';
+        backTitle.textContent = 'My tech toolkit';
+        backText.textContent = 'A growing mix of web foundations, data tools and practical problem-solving.';
+        const topLine = document.createElement('div');
+        topLine.className = 'skill-dashboard-top';
+        const status = document.createElement('span');
+        status.className = 'skill-status';
+        const statusDot = document.createElement('i');
+        status.append(statusDot, document.createTextNode(' CONTINUOUSLY LEARNING'));
+        const count = document.createElement('span');
+        count.className = 'skill-count';
+        count.textContent = '08 AREAS';
+        topLine.append(status, count);
         const skillGrid = document.createElement('div');
         skillGrid.className = 'skill-flip-grid';
-        const symbols = {'HTML':'5','CSS':'3','JavaScript':'JS','PHP':'PHP','MySQL':'SQL','Git & GitHub':'GH','Responsive Design':'↔','Problem Solving':'✳'};
-        skillList.querySelectorAll('.chip').forEach((chip, index) => {
-          const label = chip.textContent.replace(/^\\s*\\d+\\s*/, '').trim();
+        const skills = [
+          {name:'HTML',symbol:'5',group:'WEB'},
+          {name:'CSS',symbol:'3',group:'WEB'},
+          {name:'JavaScript',symbol:'JS',group:'WEB'},
+          {name:'PHP',symbol:'PHP',group:'BACK END'},
+          {name:'MySQL',symbol:'SQL',group:'DATA'},
+          {name:'Git & GitHub',symbol:'GH',group:'WORKFLOW'},
+          {name:'Responsive Design',symbol:'↔',group:'DESIGN'},
+          {name:'Problem Solving',symbol:'✳',group:'MINDSET'}
+        ];
+        skills.forEach((skill, index) => {
           const item = document.createElement('div');
           item.className = 'skill-flip-item';
           item.style.setProperty('--skill-index', index);
           const symbol = document.createElement('span');
           symbol.className = 'skill-flip-symbol';
-          symbol.textContent = symbols[label] || '✦';
+          symbol.textContent = skill.symbol;
+          const detail = document.createElement('span');
+          detail.className = 'skill-flip-detail';
           const name = document.createElement('span');
           name.className = 'skill-flip-name';
-          name.textContent = label;
-          item.append(symbol, name);
+          name.textContent = skill.name;
+          const group = document.createElement('span');
+          group.className = 'skill-flip-group';
+          group.textContent = skill.group;
+          detail.append(name, group);
+          item.append(symbol, detail);
           skillGrid.append(item);
         });
-        back.append(kicker, backTitle, backText, skillGrid);
+        const foot = document.createElement('div');
+        foot.className = 'skill-dashboard-foot';
+        const footLabel = document.createElement('span');
+        footLabel.textContent = 'FOUNDATIONS → PRACTICE → GROWTH';
+        const footStar = document.createElement('span');
+        footStar.className = 'skill-pulse';
+        footStar.textContent = '✦';
+        foot.append(footLabel, footStar);
+        back.append(kicker, backTitle, backText, topLine, skillGrid, foot);
       } else {
         backText.textContent = summary;
         back.append(kicker, backTitle, backText);
