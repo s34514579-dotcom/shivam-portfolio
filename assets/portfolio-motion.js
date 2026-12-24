@@ -167,7 +167,7 @@
         if ((event.key === 'Enter' || event.key === ' ') && event.target === tile) {
           event.preventDefault();
           const flipped = tile.classList.toggle('is-flipped');
-          tile.setAttribute('aria-pressed', String(flipped));
+          tile.setAttribute('aria-expanded', String(flipped));
         }
         if (event.key === 'Escape' && tile.classList.contains('is-flipped')) {
           tile.classList.remove('is-flipped');
