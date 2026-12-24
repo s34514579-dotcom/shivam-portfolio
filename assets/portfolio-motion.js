@@ -143,8 +143,33 @@
       const backTitle = document.createElement('h3');
       backTitle.textContent = title;
       const backText = document.createElement('p');
-      backText.textContent = summary;
-      back.append(kicker, backTitle, backText);
+      const skillList = tile.querySelector('.skill-list');
+      if (skillList) {
+        kicker.textContent = 'TOOLS & INTERESTS';
+        backTitle.textContent = 'What I work with';
+        backText.textContent = 'A growing toolkit across web technologies, digital workflows and problem-solving.';
+        const skillGrid = document.createElement('div');
+        skillGrid.className = 'skill-flip-grid';
+        const symbols = {'HTML':'5','CSS':'3','JavaScript':'JS','PHP':'PHP','MySQL':'SQL','Git & GitHub':'GH','Responsive Design':'↔','Problem Solving':'✳'};
+        skillList.querySelectorAll('.chip').forEach((chip, index) => {
+          const label = chip.textContent.replace(/^\\s*\\d+\\s*/, '').trim();
+          const item = document.createElement('div');
+          item.className = 'skill-flip-item';
+          item.style.setProperty('--skill-index', index);
+          const symbol = document.createElement('span');
+          symbol.className = 'skill-flip-symbol';
+          symbol.textContent = symbols[label] || '✦';
+          const name = document.createElement('span');
+          name.className = 'skill-flip-name';
+          name.textContent = label;
+          item.append(symbol, name);
+          skillGrid.append(item);
+        });
+        back.append(kicker, backTitle, backText, skillGrid);
+      } else {
+        backText.textContent = summary;
+        back.append(kicker, backTitle, backText);
+      }
       while (tile.firstChild) front.append(tile.firstChild);
       inner.append(front, back);
       tile.append(inner);
