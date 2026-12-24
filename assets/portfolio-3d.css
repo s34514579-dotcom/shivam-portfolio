@@ -74,3 +74,46 @@
  .hero-orb,.hero-orb.orb-ring,.project-visual .preview-orbit{animation:none!important}
  .hero-orbit-field{display:none}
 }
+
+
+/* Visibility and palette correction: match the site's original navy + champagne-gold theme */
+.hero-orbit-field {
+  z-index:2 !important;
+  opacity:1 !important;
+  mix-blend-mode:screen;
+}
+.hero-orb {
+  background:radial-gradient(circle at 29% 24%,#fff9e9 0 3%,#f8dfaa 7%,#d7ad61 22%,#8b642c 43%,#382817 67%,#090d17 82%) !important;
+  border:1px solid #f0cf8e99 !important;
+  box-shadow:inset -16px -20px 35px #05070caa,inset 8px 8px 22px #ffffff48,0 0 28px #d7ad6177,0 0 80px #d7ad6144 !important;
+}
+.hero-orb.orb-large { width:clamp(112px,14vw,190px);right:1%;top:8%; }
+.hero-orb.orb-small { width:clamp(42px,5vw,66px);right:28%;top:38%; }
+.hero-orb.orb-mid { width:clamp(68px,8vw,110px);left:3%;bottom:8%; }
+.hero-orb.orb-ring {
+ border-color:#f0cf8e99 !important;
+ box-shadow:0 0 0 12px #d7ad6118,0 0 0 28px #d7ad6110,0 0 45px #d7ad6144 !important;
+}
+.hero .lock-screen {box-shadow:0 25px 75px #0009,0 0 55px #d7ad611b, inset 0 1px #ffffff13;}
+.hero .lock-screen::after {
+ content:"";position:absolute;inset:12px;border:1px solid #d7ad6126;border-radius:inherit;pointer-events:none;
+}
+.project-visual::before {
+ background:linear-gradient(145deg,#1b2a43ed,#0a1120f5) !important;
+ border-color:#d7ad6166 !important;
+ box-shadow:0 15px 32px #0009,0 0 34px #d7ad6133 !important;
+}
+.project-visual .preview-orbit {
+ background:radial-gradient(circle at 30% 25%,#fff9e9,#f0cf8e 10%,#b78339 38%,#2b2014 72%) !important;
+ box-shadow:0 0 30px #d7ad61aa,inset -8px -9px 14px #080a10 !important;
+}
+.project-visual .preview-chip {
+ background:linear-gradient(90deg,#d7ad61cc,#f0cf8e44) !important;
+}
+@media(max-width:700px) {
+ .hero-orbit-field{opacity:.8 !important}
+ .hero-orb.orb-large{right:-1%;top:3%;width:88px}
+ .hero-orb.orb-mid{left:-1%;bottom:5%;width:55px}
+ .hero-orb.orb-small{right:14%;top:51%;width:30px}
+ .hero-orb.orb-ring{right:-18%;bottom:1%;width:150px}
+}
