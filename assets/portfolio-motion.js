@@ -155,13 +155,13 @@
       tile.append(hint);
       tile.classList.add('flip-tile');
       tile.tabIndex = tile.tabIndex >= 0 ? tile.tabIndex : 0;
-      tile.setAttribute('role','button');
+      tile.setAttribute('role','group');
       tile.setAttribute('aria-label', title + '. Flip card for details.');
-      tile.setAttribute('aria-pressed','false');
+      tile.setAttribute('aria-expanded','false');
       tile.addEventListener('click', event => {
         if (event.target.closest('a,button')) return;
         const flipped = tile.classList.toggle('is-flipped');
-        tile.setAttribute('aria-pressed', String(flipped));
+        tile.setAttribute('aria-expanded', String(flipped));
       });
       tile.addEventListener('keydown', event => {
         if ((event.key === 'Enter' || event.key === ' ') && event.target === tile) {
@@ -171,7 +171,7 @@
         }
         if (event.key === 'Escape' && tile.classList.contains('is-flipped')) {
           tile.classList.remove('is-flipped');
-          tile.setAttribute('aria-pressed','false');
+          tile.setAttribute('aria-expanded','false');
         }
       });
     });
