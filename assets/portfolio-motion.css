@@ -1099,3 +1099,14 @@ header{background:#f7f1e8f2!important;border-bottom:1px solid #cfc4b780!importan
  #contact .contact-card{border-left:0!important;border-top:1px solid var(--ref-rule)!important;padding:24px 0!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-showcase a,.lock-copy .btn{transition:none!important}}
+
+
+/* ORIGINAL PORTRAIT FIX: use the supplied photograph without tint or blend effects */
+.lock-portrait .portrait-image{
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  opacity:1!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+}
+.lock-portrait .portrait-aura{display:none!important}
