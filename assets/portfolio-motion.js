@@ -198,6 +198,23 @@
         footStar.textContent = '✦';
         foot.append(footLabel, footStar);
         back.append(kicker, backTitle, backText, topLine, skillGrid, foot);
+      } else if (tile.classList.contains('identity-card')) {
+        kicker.textContent = 'PROFILE / SHIVAM KUMAR';
+        backTitle.textContent = 'A little about me.';
+        backText.textContent = 'Content Head at Target 20 Judiciary · BCA Graduate';
+        const portrait = document.createElement('img');
+        portrait.className = 'profile-flip-photo';
+        portrait.src = 'assets/shivam-profile.webp';
+        portrait.alt = 'Shivam Kumar';
+        portrait.loading = 'lazy';
+        portrait.decoding = 'async';
+        const profileNote = document.createElement('span');
+        profileNote.className = 'profile-flip-note';
+        profileNote.textContent = 'PATNA, BIHAR  ·  INDIA';
+        const profileBody = document.createElement('div');
+        profileBody.className = 'profile-flip-body';
+        profileBody.append(kicker, backTitle, backText, profileNote);
+        back.append(portrait, profileBody);
       } else {
         backText.textContent = summary;
         back.append(kicker, backTitle, backText);
