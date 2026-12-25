@@ -452,7 +452,7 @@ html { scroll-behavior: smooth; }
   background:radial-gradient(circle at 22% 50%,#8b5cf72b,transparent 42%),linear-gradient(135deg,#101a2d,#0b0d17 70%);
 }
 .identity-card .profile-flip-photo {
-  display:block;flex:0 0 clamp(112px,34%,180px);width:clamp(112px,34%,180px);
+  display:block;flex:0 0 clamp(140px,40%,220px);width:clamp(140px,40%,220px);
   aspect-ratio:4/5;object-fit:cover;object-position:center 28%;
   border-radius:18px;border:1px solid #d7ad61a8;
   box-shadow:0 16px 38px #0009,0 0 0 5px #d7ad6114,0 0 36px #8b5cf755;
@@ -464,7 +464,7 @@ html { scroll-behavior: smooth; }
 .identity-card .profile-flip-note {font-size:8px;letter-spacing:.16em;color:#d7ad61;margin-top:5px}
 @media(max-width:650px) {
  .identity-card .flip-tile-back {gap:12px;padding:14px}
- .identity-card .profile-flip-photo {flex-basis:38%;width:38%;border-radius:14px}
+ .identity-card .profile-flip-photo {flex-basis:44%;width:44%;max-width:190px;border-radius:14px}
  .identity-card .profile-flip-body h3 {font-size:17px}
  .identity-card .profile-flip-body p {font-size:10px}
 }
