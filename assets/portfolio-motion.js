@@ -54,7 +54,7 @@
     mutationObserver.observe(document.body, { childList: true, subtree: true });
   }
 
-  if (reduceMotion || !finePointer) return;
+  if (!reduceMotion && finePointer) {
 
   // One active card at a time; work is throttled to one paint per frame.
   const tiltSelector = '.dash-card, .service, .project';
@@ -113,6 +113,8 @@
       button.style.setProperty('--motion-magnet-y', '0px');
     });
   });
+
+  } // Desktop-only pointer effects end; touch devices still receive tap-to-flip cards.
 
 
   // Add meaningful two-sided cards to every content tile, including CMS-created tiles.
