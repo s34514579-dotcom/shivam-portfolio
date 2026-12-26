@@ -129,9 +129,10 @@
       flipTargets.add(tile);
       const heading = tile.querySelector('h2,h3');
       const paragraph = tile.querySelector('p');
-      const title = heading?.textContent?.trim() || tile.querySelector('.dash-label,.eyebrow')?.textContent?.trim() || 'A closer look';
+      const headingText = heading && [...heading.childNodes].map(n => n.nodeName === 'BR' ? ' ' : n.textContent).join('').replace(/\s+/g, ' ').trim();
+      const title = headingText || tile.querySelector('.dash-label,.eyebrow')?.textContent?.trim() || 'A closer look';
       const summary = paragraph?.textContent?.trim()
-        || [...tile.querySelectorAll('.dash-meta strong,.fact strong,li')].map(el => el.textContent.trim()).filter(Boolean).slice(0,3).join(' · ')
+        || [...tile.querySelectorAll('.dash-meta strong,.fact strong,.work-row strong,li')].map(el => el.textContent.trim()).filter(Boolean).slice(0,3).join(' · ')
         || 'Explore this part of my work, experience and approach.';
       const inner = document.createElement('div');
       inner.className = 'flip-tile-inner';

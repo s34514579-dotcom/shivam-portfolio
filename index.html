@@ -12,7 +12,11 @@
 <meta property="og:title" content="Shivam Kumar | Content Head at Target 20 Judiciary & YouTube SEO">
 <meta property="og:description" content="Discover Shivam Kumar’s work as Content Head at Target 20 Judiciary, including judiciary exam content planning, student guidance and YouTube SEO.">
 <meta property="og:url" content="https://shivam-portfolio.s34514579.workers.dev/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://shivam-portfolio.s34514579.workers.dev/assets/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shivam-portfolio.s34514579.workers.dev/assets/link-preview.jpg">
 <meta name="twitter:title" content="Shivam Kumar | Content Head at Target 20 Judiciary & YouTube SEO">
 <meta name="twitter:description" content="Shivam Kumar is Content Head at Target 20 Judiciary, working across judiciary exam content planning, student guidance and YouTube SEO.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f1eee8'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='25' font-weight='700' fill='%23d71920'%3ESK%3C/text%3E%3C/svg%3E">
@@ -593,7 +597,7 @@ sections.forEach(s=>activeObserver.observe(s));
   // Dashboard focus and work areas
   const focus=$(".focus-card");if(focus){set($("h3",focus),p.tagline);const fp=$("p",focus);set(fp,a.description);const tags=$(".focus-tags",focus);if(tags){tags.replaceChildren();(c.expertise||[]).slice(0,4).forEach(x=>tags.append(make("span","",x.title||""))) }}
   const workCard=[...document.querySelectorAll(".dash-card")].find(x=>$(".work-row",x));
-  if(workCard){workCard.querySelectorAll(".work-row").forEach(x=>x.remove());(c.expertise||[]).slice(0,5).forEach((x,i)=>{const row=make("div","work-row"),num=make("span","work-icon",String(i+1).padStart(2,"0")),body=make("div"),strong=make("strong","",x.title||"Expertise"),small=make("small","",x.description||"");body.append(strong,small);row.append(num,body,make("span","work-arrow","↗"));($(".flip-tile-front",workCard)||workCard).append(row)})}
+  if(workCard){workCard.querySelectorAll(".work-row").forEach(x=>x.remove());(c.expertise||[]).slice(0,5).forEach((x,i)=>{const row=make("div","work-row"),num=make("span","work-icon",String(i+1).padStart(2,"0")),body=make("div"),strong=make("strong","",x.title||"Expertise"),small=make("small","",x.description||"");body.append(strong,small);row.append(num,body,make("span","work-arrow","↗"));($(".flip-tile-front",workCard)||workCard).append(row)});const back=$(".flip-tile-back p",workCard);if(back)back.textContent=(c.expertise||[]).slice(0,5).map(x=>x.title).filter(Boolean).join(" · ")}
   // About and profile facts
   const about=$("#about");if(about){set($(".about-copy",about),a.description);const h=$("article h2",about);if(h&&a.title)h.textContent=a.title;const facts=$(".facts",about);if(facts){facts.replaceChildren();[[ "Education",p.education],["Current role",p.role],["Organisation",p.organisation],["Location",p.location],["Email",p.email]].filter(x=>x[1]).forEach(([k,v])=>{const f=make("div","fact");f.append(make("small","",k),make("strong","",v));facts.append(f)})}}
   // Expertise
@@ -615,7 +619,7 @@ sections.forEach(s=>activeObserver.observe(s));
  }catch(e){console.warn("Portfolio CMS content could not be applied.",e)}
 })();
 </script>
-  <script src="assets/portfolio-motion.js?v=30" defer></script>
+  <script src="assets/portfolio-motion.js?v=36" defer></script>
   <script src="assets/portfolio-3d.js?v=30" defer></script>
   <link rel="stylesheet" data-t="red" media="not all" href="assets/portfolio-3d-plus.red.css?v=30"><link rel="stylesheet" data-t="gold" media="not all" href="assets/portfolio-3d-plus.gold.css?v=30"><link rel="stylesheet" data-t="neon" media="all" href="assets/portfolio-3d-plus.neon.css?v=30">
   <script src="assets/portfolio-3d-plus.js?v=34" defer></script>
