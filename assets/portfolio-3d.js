@@ -24,9 +24,15 @@
   let darkMode = window.matchMedia('(prefers-color-scheme: dark)');
   let lastTime = 0;
 
-  const palette = () => darkMode.matches
-    ? ['rgba(255,220,214,', 'rgba(255,105,92,', 'rgba(255,190,130,']
-    : ['rgba(110,25,28,', 'rgba(184,25,32,', 'rgba(151,105,48,'];
+  const palette = () => {
+    const bg = getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g);
+    const luminance = bg && bg.length >= 3
+      ? (Number(bg[0]) * .299 + Number(bg[1]) * .587 + Number(bg[2]) * .114)
+      : (darkMode.matches ? 20 : 245);
+    return luminance < 128
+      ? ['rgba(255,220,214,', 'rgba(255,105,92,', 'rgba(255,190,130,']
+      : ['rgba(110,25,28,', 'rgba(184,25,32,', 'rgba(151,105,48,'];
+  };
 
   const resetStar = (star, randomZ = false) => {
     star.x = (Math.random() - .5) * width * 1.7;
@@ -129,8 +135,7 @@
   // Keep the canvas behind page content without changing layout or interaction.
   ['header', 'main', 'footer'].forEach(selector => {
     document.querySelectorAll(selector).forEach(el => {
-      if (!el.style.position) el.style.position = 'relative';
-      if (!el.style.zIndex) el.style.zIndex = '1';
+      if (!el.style.zIndex) el.style.zIndex = selector === 'header' ? '2' : '1';
     });
   });
   start();
