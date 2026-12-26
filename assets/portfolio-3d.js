@@ -30,7 +30,9 @@
       ? (Number(bg[0]) * .299 + Number(bg[1]) * .587 + Number(bg[2]) * .114)
       : (darkMode.matches ? 20 : 245);
     return luminance < 128
-      ? ['rgba(240,214,255,', 'rgba(192,77,255,', 'rgba(255,120,230,']
+      ? (document.documentElement.dataset.th === 'gold'
+        ? ['rgba(255,240,205,', 'rgba(224,170,62,', 'rgba(255,205,120,']
+        : ['rgba(240,214,255,', 'rgba(192,77,255,', 'rgba(255,120,230,'])
       : ['rgba(110,25,28,', 'rgba(184,25,32,', 'rgba(151,105,48,'];
   };
 

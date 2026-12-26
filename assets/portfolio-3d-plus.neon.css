@@ -27,20 +27,3 @@
 }
 @media(max-width:850px){#sphere3d{left:50%;top:28%;width:92vw;opacity:.18}}
 html,body{overflow-x:clip}
-
-/* Neon theme effects */
-.ring3d{border-color:var(--hi);box-shadow:0 0 26px var(--hi)}.ring3d::after{background:var(--hi);box-shadow:0 0 22px var(--hi)}
-#aurora{position:fixed;inset:-20%;pointer-events:none;z-index:0;opacity:.2;background:radial-gradient(circle at 20% 30%,var(--hi),transparent 32%),radial-gradient(circle at 80% 70%,var(--hi),transparent 30%);animation:aurora 14s ease-in-out infinite alternate}
-@keyframes aurora{to{transform:translate(8%,-6%) rotate(12deg) scale(1.1)}}
-#glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px;border-radius:50%;pointer-events:none;z-index:50;background:radial-gradient(circle,var(--hi),transparent 65%);opacity:.14}
-.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;background:#ffffff55;transform:skewX(-20deg);animation:sheen 3.5s ease-in-out infinite}
-@keyframes sheen{60%,100%{left:140%}}
-.lock-copy>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.lock-copy>:nth-child(1){animation-delay:1s}.lock-copy>:nth-child(2){animation-delay:1.15s}.lock-copy>:nth-child(3){animation-delay:1.3s}.lock-copy>:nth-child(4){animation-delay:1.45s}.lock-copy>:nth-child(n+5){animation-delay:1.6s}
-@keyframes rise{from{opacity:0;translate:0 45px;filter:blur(10px)}}
-.lock-portrait{animation:photo 1.3s 1s cubic-bezier(.2,.8,.2,1) both}@keyframes photo{from{opacity:0;clip-path:inset(100% 0 0 0)}to{clip-path:inset(-20%)}}
-@media(prefers-reduced-motion:reduce){#aurora,#glow{display:none}.btn::after,.lock-copy>*,.lock-portrait{animation:none}}
-:root{--hi:#c04dff;color-scheme:dark}
-body{background-color:#0a0512!important}
-.lock-copy h1{text-shadow:0 6px 24px #000a}
-.service li{color:#d9d4cc!important;opacity:1!important}

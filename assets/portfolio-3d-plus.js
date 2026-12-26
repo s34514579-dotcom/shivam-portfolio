@@ -75,7 +75,7 @@
     if (visible) {
       angle += .004;
       cx.clearRect(0, 0, 720, 720);
-      cx.fillStyle = '#c04dff';
+      cx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--hi').trim();
       for (const [x, y, z] of points) {
         const px = x * Math.cos(angle) - z * Math.sin(angle);
         const pz = x * Math.sin(angle) + z * Math.cos(angle);
@@ -88,21 +88,4 @@
     }
     requestAnimationFrame(frame);
   })();
-})();
-
-/* Cursor glow + aurora */
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const make = id => {
-    const el = document.createElement('div');
-    el.id = id;
-    el.setAttribute('aria-hidden', 'true');
-    document.body.append(el);
-    return el;
-  };
-  make('aurora');
-  if (matchMedia('(pointer:fine)').matches) {
-    const glow = make('glow');
-    addEventListener('pointermove', e => glow.style.transform = `translate(${e.clientX}px,${e.clientY}px)`, { passive: true });
-  }
 })();
