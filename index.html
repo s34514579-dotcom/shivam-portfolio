@@ -478,7 +478,7 @@ body{perspective:1200px}
   gtag('config', 'G-T6V55RVT35');
 </script>
   <link rel="stylesheet" data-t="red" media="not all" href="assets/portfolio-motion.red.css?v=30"><link rel="stylesheet" data-t="gold" media="not all" href="assets/portfolio-motion.gold.css?v=30"><link rel="stylesheet" data-t="neon" media="all" href="assets/portfolio-motion.neon.css?v=30">
-<link rel="stylesheet" href="assets/portfolio-themes.css?v=34">
+<link rel="stylesheet" href="assets/portfolio-themes.css?v=35">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -593,7 +593,7 @@ sections.forEach(s=>activeObserver.observe(s));
   // Dashboard focus and work areas
   const focus=$(".focus-card");if(focus){set($("h3",focus),p.tagline);const fp=$("p",focus);set(fp,a.description);const tags=$(".focus-tags",focus);if(tags){tags.replaceChildren();(c.expertise||[]).slice(0,4).forEach(x=>tags.append(make("span","",x.title||""))) }}
   const workCard=[...document.querySelectorAll(".dash-card")].find(x=>$(".work-row",x));
-  if(workCard){workCard.querySelectorAll(".work-row").forEach(x=>x.remove());(c.expertise||[]).slice(0,5).forEach((x,i)=>{const row=make("div","work-row"),num=make("span","work-icon",String(i+1).padStart(2,"0")),body=make("div"),strong=make("strong","",x.title||"Expertise"),small=make("small","",x.description||"");body.append(strong,small);row.append(num,body,make("span","work-arrow","↗"));workCard.append(row)})}
+  if(workCard){workCard.querySelectorAll(".work-row").forEach(x=>x.remove());(c.expertise||[]).slice(0,5).forEach((x,i)=>{const row=make("div","work-row"),num=make("span","work-icon",String(i+1).padStart(2,"0")),body=make("div"),strong=make("strong","",x.title||"Expertise"),small=make("small","",x.description||"");body.append(strong,small);row.append(num,body,make("span","work-arrow","↗"));($(".flip-tile-front",workCard)||workCard).append(row)})}
   // About and profile facts
   const about=$("#about");if(about){set($(".about-copy",about),a.description);const h=$("article h2",about);if(h&&a.title)h.textContent=a.title;const facts=$(".facts",about);if(facts){facts.replaceChildren();[[ "Education",p.education],["Current role",p.role],["Organisation",p.organisation],["Location",p.location],["Email",p.email]].filter(x=>x[1]).forEach(([k,v])=>{const f=make("div","fact");f.append(make("small","",k),make("strong","",v));facts.append(f)})}}
   // Expertise
@@ -601,7 +601,7 @@ sections.forEach(s=>activeObserver.observe(s));
   // Skills
   const skills=$("#skills .skill-list");if(skills&&Array.isArray(c.skills)){skills.replaceChildren();c.skills.forEach((x,i)=>{const chip=make("span","chip"),n=make("em","",String(i+1).padStart(2,"0"));chip.append(n,document.createTextNode(x));skills.append(chip)})}
   // Experience and education
-  const journey=$("#skills .split > article:nth-child(2)");if(journey&&Array.isArray(c.experience)){journey.querySelectorAll(".timeline").forEach(x=>x.remove());c.experience.forEach(x=>{const t=make("div","timeline");t.append(make("h3","",x.title||""),make("div","meta",[x.role,x.period].filter(Boolean).join(" · ")),make("p","",x.description||""));journey.append(t)})}
+  const journey=$("#skills .split > article:nth-child(2)");if(journey&&Array.isArray(c.experience)){journey.querySelectorAll(".timeline").forEach(x=>x.remove());c.experience.forEach(x=>{const t=make("div","timeline");t.append(make("h3","",x.title||""),make("div","meta",[x.role,x.period].filter(Boolean).join(" · ")),make("p","",x.description||""));($(".flip-tile-front",journey)||journey).append(t)})}
   // Projects
   const projects=$("#work .project-grid");if(projects&&Array.isArray(c.projects)){projects.replaceChildren();c.projects.forEach((x,i)=>{const card=make("article","project reveal visible"),visual=make("div","project-visual"),body=make("div","project-body");visual.append(make("span","project-number",String(i+1).padStart(2,"0")),make("span","project-kicker",x.category||"Project"));body.append(make("h3","",x.title||"Project"),make("p","",x.description||""));const tags=make("div","tags");(x.tags||[]).forEach(t=>tags.append(make("span","",t)));body.append(tags);if(x.url){const l=make("a","project-label","View project ↗");l.href=x.url;l.target="_blank";l.rel="noopener noreferrer";body.append(l)}card.append(visual,body);projects.append(card)})}
   // Contact details and social profiles

@@ -34,3 +34,6 @@ html:is([data-th=gold],[data-th=neon]) .service li{color:#d9d4cc!important;opaci
 .hero .lock-portrait{height:500px!important;width:auto!important;max-width:100%!important;aspect-ratio:640/800}
 .hero .lock-portrait .portrait-image{object-fit:cover!important;object-position:center top!important}
 @media(max-width:850px){.hero .lock-portrait{height:380px!important}}
+/* Long text on the back of a tile scrolls inside it */
+.flip-tile-back{overflow:auto!important}
+.flip-tile-front{overflow-wrap:anywhere}
