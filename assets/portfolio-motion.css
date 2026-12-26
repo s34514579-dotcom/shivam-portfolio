@@ -1130,5 +1130,5 @@ header{background:#f7f1e8f2!important;border-bottom:1px solid #cfc4b780!importan
   position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
   pointer-events:none!important;z-index:0!important;display:block!important;
 }
-header,main,footer{position:relative;z-index:1}
+header{z-index:2}main,footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){#portfolio-starfield{display:none!important}}
