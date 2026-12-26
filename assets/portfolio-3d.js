@@ -25,7 +25,7 @@
   let lastTime = 0;
 
   const palette = () => {
-    const bg = getComputedStyle(document.body).backgroundColor.match(/[\\d.]+/g);
+    const bg = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);
     const luminance = bg && bg.length >= 3
       ? (Number(bg[0]) * .299 + Number(bg[1]) * .587 + Number(bg[2]) * .114)
       : (darkMode.matches ? 20 : 245);
