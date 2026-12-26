@@ -19,3 +19,12 @@ html:is([data-th=gold],[data-th=neon]) .service li{color:#d9d4cc!important;opaci
 html[data-th=neon] body{background-color:#0a0512!important}
 html:is([data-th=gold],[data-th=neon]) .lock-copy h1{text-shadow:0 6px 24px #000a}
 html:is([data-th=gold],[data-th=neon]) .service li{color:#d9d4cc!important;opacity:1!important}
+
+/* Layout: keep decorative hero layers out of the page flow */
+.hero>.hero-side-index,.hero>.hero-orbit-field,.hero>.motion-aurora{position:absolute!important}
+/* Room so the theme buttons never cover footer links */
+.footer{padding-bottom:76px!important}
+/* Large orbs covered the photo and stats; rings and dot globe already give the 3D depth */
+.hero>.hero-orbit-field{display:none!important}
+/* Dashboard: fill the empty third column on wide screens */
+@media(min-width:1001px){.dash-grid>.direction-card{grid-column:3!important}}
