@@ -1110,3 +1110,16 @@ header{background:#f7f1e8f2!important;border-bottom:1px solid #cfc4b780!importan
   object-position:center bottom!important;
 }
 .lock-portrait .portrait-aura{display:none!important}
+
+
+/* Improve contrast for the first featured project label: EDUCATION CONTENT */
+#work .project:first-child .project-kicker{
+  color:#a81720!important;
+  font-weight:900!important;
+  opacity:1!important;
+  text-shadow:none!important;
+  background:rgba(255,250,243,.94)!important;
+  border:1px solid #c8172040!important;
+  border-radius:3px!important;
+  padding:7px 10px!important;
+}
