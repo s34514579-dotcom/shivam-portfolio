@@ -28,3 +28,9 @@ html:is([data-th=gold],[data-th=neon]) .service li{color:#d9d4cc!important;opaci
 .hero>.hero-orbit-field{display:none!important}
 /* Dashboard: fill the empty third column on wide screens */
 @media(min-width:1001px){.dash-grid>.direction-card{grid-column:3!important}}
+
+/* Clean portrait: no rings over the photo, frame matches the photo's shape */
+.lock-portrait .ring3d{display:none!important}
+.hero .lock-portrait{height:500px!important;width:auto!important;max-width:100%!important;aspect-ratio:640/800}
+.hero .lock-portrait .portrait-image{object-fit:cover!important;object-position:center top!important}
+@media(max-width:850px){.hero .lock-portrait{height:380px!important}}

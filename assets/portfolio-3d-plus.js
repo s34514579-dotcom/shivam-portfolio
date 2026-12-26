@@ -9,7 +9,7 @@
     ring.className = 'ring3d';
     ring.setAttribute('aria-hidden', 'true');
     box.append(ring);
-    const tilt = (x, y) => img.style.setProperty('transform', `rotateY(${x * 18}deg) rotateX(${-y * 10}deg) scale(1.03)`, 'important');
+    const tilt = (x, y) => img.style.setProperty('transform', `rotateY(${x * 6}deg) rotateX(${-y * 4}deg)`, 'important');
     addEventListener('pointermove', e => tilt(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5), { passive: true });
     addEventListener('scroll', () => { if (scrollY < innerHeight) tilt(Math.sin(scrollY / 160) * .4, 0); }, { passive: true });
   }
